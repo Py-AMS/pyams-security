@@ -41,6 +41,7 @@ dependencies = [
     "persistent",
     "pyams_file",
     "pyams_i18n",
+    'pyams_layer',
     "pyams_mail",
     "pyams_site",
     "pyams_utils >= 3.0.0",
