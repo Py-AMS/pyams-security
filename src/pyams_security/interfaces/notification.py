@@ -33,7 +33,7 @@ class INotificationSettings(IAttributeAnnotatable):
 
     enable_notifications = Bool(title=_("Enable notifications?"),
                                 description=_("If 'no', mail notifications will be disabled"),
-                                required=True,
+                                required=False,
                                 default=False)
 
     mailer = Choice(title=_("Mailer utility"),

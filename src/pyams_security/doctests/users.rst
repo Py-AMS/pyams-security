@@ -4,7 +4,8 @@ Managing users with PyAMS security package
 
     >>> import pprint
 
-    >>> from pyramid.testing import tearDown, DummyRequest
+    >>> from pyramid.testing import tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> from pyams_security.tests import setup_tests_registry, new_test_request
     >>> from pyramid.threadlocal import manager
     >>> config = setup_tests_registry()
@@ -522,11 +523,12 @@ used to select principals, and returns results as JSON:
 
     >>> search_request = DummyRequest(params={'query': ''})
     >>> pprint.pprint(find_principals(search_request))
-    []
+    {'options': [], 'status': 'success'}
 
     >>> search_request = DummyRequest(params={'query': 'john'})
     >>> pprint.pprint(find_principals(search_request))
-    [{'id': 'users:user1', 'text': 'John Doe <user@example.com>'}]
+    {'options': [{'label': 'John Doe <user@example.com>', 'value': 'users:user1'}],
+     'status': 'success'}
 
 Of course, disabled plugins don't return any result:
 
@@ -535,7 +537,7 @@ Of course, disabled plugins don't return any result:
 
     >>> search_request = DummyRequest(params={'query': 'user'})
     >>> pprint.pprint(find_principals(search_request))
-    []
+    {'options': [], 'status': 'success'}
 
 
 Users registration

@@ -11,7 +11,8 @@ Associated utilities also provides support for role-based authorizations.
 
     >>> import pprint
 
-    >>> from pyramid.testing import tearDown, DummyRequest
+    >>> from pyramid.testing import tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> from pyams_security.tests import setup_tests_registry, new_test_request
     >>> config = setup_tests_registry()
     >>> config.registry.settings['zodbconn.uri'] = 'memory://'

@@ -38,7 +38,7 @@ class ICORSSecurityInfo(Interface):
                             description=_("If enabled, REST API will check requests against "
                                           "currently allowed origins, and raise an HTTP "
                                           "forbidden exception if not allowed"),
-                            required=True,
+                            required=False,
                             default=True)
 
     allowed_origins = TextLineListField(title=_("Allowed origins"),

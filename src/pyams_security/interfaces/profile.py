@@ -36,6 +36,9 @@ class IPublicProfile(IAttributeAnnotatable):
                                                "profile"),
                                  required=False)
 
+    def get_avatar(self, selection='square', size='48x48', request=None):
+        """Get URL of avatar thumbnail for given selection and size"""
+
 
 class IUserRegistrationViews(Interface):
     """User registration views URL interface"""

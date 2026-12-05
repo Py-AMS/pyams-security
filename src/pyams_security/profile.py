@@ -16,6 +16,7 @@ This module defines classes and functions to handle public profiles.
 """
 
 from persistent import Persistent
+from pyams_file.image import get_image_selection
 from pyramid.authorization import ALL_PERMISSIONS, Allow, Everyone
 from pyramid.interfaces import IRequest
 from pyramid.threadlocal import get_current_request
@@ -55,6 +56,12 @@ class PublicProfile(Persistent, Contained):
                 result.append((Allow, request.principal.id, ALL_PERMISSIONS))
         result.append((Allow, Everyone, PUBLIC_PERMISSION))
         return result
+
+    def get_avatar(self, selection='square', size='48x48', request=None):
+        """Avatar URL getter"""
+        if self.avatar:
+            return get_image_selection(self.avatar, selection, size, request)
+        return None
 
 
 @adapter_config(required=Interface,

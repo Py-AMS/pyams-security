@@ -49,7 +49,7 @@ class IPlugin(IContained, IAttributeAnnotatable):
 
     enabled = Bool(title=_("Enabled plug-in?"),
                    description=_("You can choose to disable any plug-in..."),
-                   required=True,
+                   required=False,
                    default=True)
 
 
@@ -202,7 +202,7 @@ class IUsersFolderPlugin(IAuthenticationPlugin, IDirectorySearchPlugin):
 
     case_insensitive_login = Bool(title=_("Use case insensitive login"),
                                   description=_("If enabled, users login will not be case sensitive"),
-                                  required=True,
+                                  required=False,
                                   default=False)
 
     def check_login(self, login):
@@ -369,7 +369,7 @@ class ILocalUser(IAttributeAnnotatable):
     wait_confirmation = Bool(title=_("Wait confirmation?"),
                              description=_("If 'no', user will be activated immediately without "
                                            "waiting email confirmation"),
-                             required=True,
+                             required=False,
                              default=True)
 
     @invariant
@@ -379,7 +379,7 @@ class ILocalUser(IAttributeAnnotatable):
             raise Invalid(_("You can't activate an account without setting a password!"))
 
     self_registered = Bool(title=_("Self-registered profile?"),
-                           required=True,
+                           required=False,
                            default=True,
                            readonly=True)
 
@@ -394,7 +394,7 @@ class ILocalUser(IAttributeAnnotatable):
                                              "confirmation."))
 
     activated = Bool(title=_("Activated"),
-                     required=True,
+                     required=False,
                      default=False)
 
     activation_date = Datetime(title=_("Activation date"),

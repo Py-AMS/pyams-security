@@ -10,7 +10,8 @@ permissions which are automatically granted to principals to whose the role is a
 
     >>> import pprint
 
-    >>> from pyramid.testing import tearDown, DummyRequest
+    >>> from pyramid.testing import tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> from pyams_security.tests import setup_tests_registry, new_test_request
     >>> from pyramid.threadlocal import manager
     >>> config = setup_tests_registry()

@@ -20,6 +20,7 @@ from pyramid.view import view_config
 from pyams_security.interfaces import ISecurityManager
 from pyams_security.interfaces.base import VIEW_SYSTEM_PERMISSION
 from pyams_utils.registry import query_utility
+from pyams_utils.rest import STATUS
 
 
 __docformat__ = 'restructuredtext'
@@ -29,11 +30,19 @@ __docformat__ = 'restructuredtext'
              renderer='json', xhr=True)
 def find_principals(request):
     """Find all principals matching given query"""
-    query = request.params.get('query')
+    query = request.get_param('query')
     if not query:
-        return []
+        return {
+            'status': STATUS.SUCCESS.value,
+            'options': []
+        }
     manager = query_utility(ISecurityManager)
-    return [{
-        'id': principal.id,
-        'text': principal.title
-    } for principal in manager.find_principals(query, exact_match=False)]
+    return {
+        'status': STATUS.SUCCESS.value,
+        'options': [
+            {
+                'value': principal.id,
+                'label': principal.title
+            } for principal in manager.find_principals(query, exact_match=False)
+        ]
+    }

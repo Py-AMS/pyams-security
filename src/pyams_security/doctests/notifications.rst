@@ -5,7 +5,8 @@ PyAMS_security notifications
 
 PyAMS_security package relies on the "notification" module to handle mail notifications:
 
-    >>> from pyramid.testing import setUp, tearDown, DummyRequest
+    >>> from pyramid.testing import setUp, tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> from pyams_security.tests import setup_tests_registry, new_test_request
     >>> config = setup_tests_registry()
     >>> config.registry.settings['zodbconn.uri'] = 'memory://'

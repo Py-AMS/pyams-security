@@ -5,7 +5,8 @@ PyAMS provides several password managers, which can be used to encrypt users pas
 
     >>> import pprint
 
-    >>> from pyramid.testing import tearDown, DummyRequest
+    >>> from pyramid.testing import tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> from pyams_security.tests import setup_tests_registry, new_test_request
     >>> from pyramid.threadlocal import manager
     >>> config = setup_tests_registry()

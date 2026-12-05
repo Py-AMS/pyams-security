@@ -147,7 +147,7 @@ class ISecurityManager(IContainer, IDirectoryPluginInfo, IAttributeAnnotatable):
     show_home_menu = Bool(title=_("Access menu from home"),
                           description=_("If 'yes', a menu will be displayed to get access to "
                                         "security manager from site admin home page"),
-                          required=True,
+                          required=False,
                           default=False)
 
 
@@ -191,7 +191,7 @@ class IProtectedObject(IAttributeAnnotatable):
     inherit_parent_security = Bool(title=_("Inherit parent security?"),
                                    description=_("Get access control entries (ACE) inherited "
                                                  "from parent levels"),
-                                   required=True,
+                                   required=False,
                                    default=True)
 
     everyone_denied = PermissionsSetField(title=_("Public denied permissions"),
@@ -219,7 +219,7 @@ class IProtectedObject(IAttributeAnnotatable):
 
     inherit_parent_roles = Bool(title=_("Inherit parent roles?"),
                                 description=_("Get roles granted on parent levels"),
-                                required=True,
+                                required=False,
                                 default=True)
 
     def __acl__(self):
