@@ -1,6 +1,14 @@
 Changelog
 =========
 
+3.0.2
+-----
+ - use internal request "principal" property, if defined, to create request identity
+
+3.0.1
+-----
+ - updated package dependencies
+
 3.0.0
 -----
  - updated Python support for versions 3.9 to 3.15

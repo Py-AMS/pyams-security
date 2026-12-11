@@ -14,8 +14,6 @@
 
 """
 
-__docformat__ = 'restructuredtext'
-
 import logging
 
 from ZODB.POSException import ConnectionStateError
@@ -26,11 +24,14 @@ from pyramid.request import RequestLocalCache
 from zope.interface import implementer
 
 from pyams_security.interfaces import IPrincipalsGetter, IRolesGetter, ISecurityManager
-from pyams_security.interfaces.base import IPrincipalInfo
+from pyams_security.interfaces.base import IPrincipalInfo, IUnavailablePrincipalInfo
 from pyams_security.interfaces.plugin import ICredentialsPlugin
 from pyams_utils.dict import DotDict
 from pyams_utils.registry import get_all_utilities_registered_for, query_utility
 from pyams_utils.wsgi import wsgi_environ_cache
+
+__docformat__ = 'restructuredtext'
+
 
 LOGGER = logging.getLogger('PyAMS (security)')
 
@@ -93,24 +94,32 @@ class PyAMSSecurityPolicy:
             context = request.context
         principals = {Everyone}
         principal_id = None
-        identity = self.cookie_helper.identify(request)
-        if identity is not None:
-            principal_id = identity['userid']
+        if 'principal' in request.__dict__:
+            principal = request.principal
+            if (principal is not None) and not IUnavailablePrincipalInfo.providedBy(principal):
+                principal_id = principal.id
+                identity = {
+                    'userid': principal_id
+                }
         if not principal_id:
-            for plugin in self.credentials_plugins:
-                credentials = plugin.extract_credentials(request)
-                if credentials is not None:
-                    if credentials.attributes.get('pre_authenticated'):
-                        principal_id = credentials.id
-                    elif sm is not None:
-                        principal_id = sm.authenticate(credentials, request)
-                        if IPrincipalInfo.providedBy(principal_id):
-                            principal_id = principal_id.id
-                    if principal_id is not None:
-                        identity = {
-                            'userid': principal_id
-                        }
-                        break
+            identity = self.cookie_helper.identify(request)
+            if identity is not None:
+                principal_id = identity['userid']
+            if not principal_id:
+                for plugin in self.credentials_plugins:
+                    credentials = plugin.extract_credentials(request)
+                    if credentials is not None:
+                        if credentials.attributes.get('pre_authenticated'):
+                            principal_id = credentials.id
+                        elif sm is not None:
+                            principal_id = sm.authenticate(credentials, request)
+                            if IPrincipalInfo.providedBy(principal_id):
+                                principal_id = principal_id.id
+                        if principal_id is not None:
+                            identity = {
+                                'userid': principal_id
+                            }
+                            break
         if principal_id:
             principals.add(Authenticated)
             principals.add(principal_id)
